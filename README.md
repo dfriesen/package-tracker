@@ -11,7 +11,10 @@ server and no accounts, and nothing leaves the phone. Built 2026-12-10.
 
 ## How to use it
 
-1. Open the app's web address in Safari on the phone.
+1. Open https://dfriesen.github.io/package-tracker/ in Safari on the phone.
+   GitHub Pages serves it from the `main` branch of
+   https://github.com/dfriesen/package-tracker (public), and a push to `main`
+   updates the site in about a minute.
 2. Tap Share, then "Add to Home Screen". The app then opens full screen from its
    icon. Use it from the icon, not from a Safari tab: Safari can clear the storage
    of a site that is not on the home screen after 7 days without a visit.
