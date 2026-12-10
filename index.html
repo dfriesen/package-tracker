@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Packages</title>
+  <!-- These let the page run full screen with its own icon after "Add to Home Screen". -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Packages">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#1f6f63">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <!-- The package list. app.js fills it. -->
+    <section id="list-view">
+      <header class="top">
+        <h1>Packages</h1>
+        <p id="summary" class="muted"></p>
+      </header>
+      <button id="add-button" class="primary big">+ Add a package</button>
+      <div id="active-list"></div>
+      <details id="delivered-section">
+        <summary id="delivered-title">Delivered</summary>
+        <div id="delivered-list"></div>
+        <button id="clear-delivered" class="quiet">Clear delivered packages</button>
+      </details>
+    </section>
+
+    <!-- Step 1 of adding: paste the order text. -->
+    <section id="paste-view" hidden>
+      <h1>Add a package</h1>
+      <p class="muted">Copy the order email, shipping text, or tracking number. Then paste it here.</p>
+      <button id="paste-button" class="secondary">Paste</button>
+      <textarea id="paste-text" rows="10" placeholder="Paste here"></textarea>
+      <div class="row">
+        <button id="find-button" class="primary">Find tracking info</button>
+        <button id="paste-cancel" class="quiet">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Step 2 of adding, and editing: check the details and save. -->
+    <section id="form-view" hidden>
+      <h1 id="form-title">Check the details</h1>
+      <p id="form-message" class="muted"></p>
+      <form id="package-form">
+        <div id="form-fields"></div>
+        <div class="row">
+          <button type="submit" class="primary">Save</button>
+          <button type="button" id="form-cancel" class="quiet">Cancel</button>
+        </div>
+        <button type="button" id="form-delete" class="danger" hidden>Delete this package</button>
+      </form>
+    </section>
+  </main>
+  <div id="toast" hidden></div>
+
+  <script src="parser.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
